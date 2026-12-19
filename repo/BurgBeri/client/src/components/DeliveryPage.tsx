@@ -1,4 +1,4 @@
-import { Truck, Clock, CreditCard, MapPin } from 'lucide-react';
+import { Truck, Clock, CreditCard } from 'lucide-react';
 
 export function DeliveryPage() {
   return (
@@ -8,7 +8,7 @@ export function DeliveryPage() {
         <p className="text-zinc-400">Информация о способах оплаты и условиях доставки</p>
       </div>
 
-      <div className="grid md:grid-cols-2 gap-6 mb-12">
+      <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6 mb-12">
         <div className="bg-zinc-900 rounded-2xl p-6 md:p-8 border border-zinc-800">
           <Truck className="w-10 h-10 md:w-12 md:h-12 text-orange-500 mb-4" />
           <h3 className="text-white text-xl md:text-2xl mb-4">Доставка</h3>
@@ -41,15 +41,6 @@ export function DeliveryPage() {
           </div>
         </div>
 
-        <div className="bg-zinc-900 rounded-2xl p-6 md:p-8 border border-zinc-800">
-          <MapPin className="w-10 h-10 md:w-12 md:h-12 text-orange-500 mb-4" />
-          <h3 className="text-white text-xl md:text-2xl mb-4">Наш адрес</h3>
-          <div className="space-y-3 text-zinc-400">
-            <p>г. Ейск</p>
-            <p>ул. Плеханова, д. 15/4</p>
-            <a href="tel:+79181772033" className="text-orange-500 hover:text-orange-400 transition-colors block">+7 918 177 20 33</a>
-          </div>
-        </div>
       </div>
     </div>
   );
