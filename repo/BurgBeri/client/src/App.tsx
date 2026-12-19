@@ -1,16 +1,32 @@
+import { useState } from "react";
 import { Switch, Route } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import Home from "@/pages/Home";
+import AdminLogin from "@/pages/AdminLogin";
+import AdminDashboard from "@/pages/AdminDashboard";
 import NotFound from "@/pages/not-found";
 
 function Router() {
+  const [isAdmin, setIsAdmin] = useState(false);
+
   return (
     <Switch>
-      {/* Add pages below */}
-      {/* <Route path="/" component={Home}/> */}
-      {/* Fallback to 404 */}
+      <Route path="/" component={Home} />
+      <Route path="/admin/login">
+        {() => <AdminLogin onLogin={() => setIsAdmin(true)} />}
+      </Route>
+      <Route path="/admin">
+        {() =>
+          isAdmin ? (
+            <AdminDashboard onLogout={() => setIsAdmin(false)} />
+          ) : (
+            <AdminLogin onLogin={() => setIsAdmin(true)} />
+          )
+        }
+      </Route>
       <Route component={NotFound} />
     </Switch>
   );
