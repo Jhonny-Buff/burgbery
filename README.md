@@ -103,6 +103,11 @@ Run these commands from `repo/BurgBeri/`:
 | `npm run build` | Build the client and bundled server |
 | `npm start` | Start the production server after building |
 | `npm run db:push` | Push the Drizzle schema to the configured database |
+| `npm run db:seed:demo` | Add sample burger products to a guarded local demo database |
+
+### Local demo data
+
+To explore the storefront and admin product screens with sample burgers, use a separate disposable local PostgreSQL database and follow [docs/DEMO_DATA.md](docs/DEMO_DATA.md). The seed command refuses production mode, non-local database hosts, and databases that already contain products, customers, or orders. It does not create fake customers or orders.
 
 For a production build:
 
