@@ -220,7 +220,7 @@ export default function App() {
       </main>
       
       <div className="max-w-7xl mx-auto px-4 py-8">
-        <h2 className="text-white text-4xl mb-8">Как нас найти</h2>
+        <h2 className="text-white text-4xl mb-8">Местоположение</h2>
         <Map />
       </div>
       
