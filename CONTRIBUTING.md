@@ -68,4 +68,4 @@ Use clear, action-oriented messages. A lightweight convention is encouraged:
 - `docs: clarify local setup`
 - `chore: update development tooling`
 
-By contributing, you confirm that you have the right to submit the code and related materials under the project's applicable licensing terms. The repository's license is not yet finalized in a root-level license file; do not assume permissions beyond those explicitly granted by the rights holders.
+By contributing, you confirm that you have the right to submit the code and related materials under the project's applicable licensing terms. Contributions to the original project code and documentation are intended to be distributed under the MIT License in `LICENSE`. Third-party materials remain subject to their own terms; do not submit material you do not have permission to contribute.
