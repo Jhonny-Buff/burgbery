@@ -116,13 +116,16 @@ jobs:
 
           en_section = """## Screenshots
 
-          Captured from the running BURGBERI demo in an isolated CI environment with a disposable PostgreSQL database and sample products. Public phone numbers, street addresses, email contacts, and map coordinates are not included.
+          Captured from the running BURGBERI demo in an isolated CI environment with a disposable PostgreSQL database and illustrative products. Contact fields use clearly fictional placeholders: a sample Moscow address and a masked phone number.
 
           ### Storefront — homepage
           ![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
 
           ### Storefront — menu
           ![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
+
+          ### Delivery information and sample contacts
+          ![BURGBERI delivery information](docs/screenshots/07-delivery-info.png)
 
           ### Product details
           ![BURGBERI product details](docs/screenshots/03-product-details.png)
@@ -139,13 +142,16 @@ jobs:
 
           ru_section = """## Скриншоты
 
-          Скриншоты сняты с работающей демо-версии BURGBERI в изолированной среде CI с отдельной временной базой PostgreSQL и тестовыми товарами. Публичные номера телефонов, адреса, email и координаты местоположения не используются.
+          Скриншоты сняты с работающей демо-версии BURGBERI в изолированной среде CI с отдельной временной базой PostgreSQL и демонстрационными товарами. Контактные поля заполнены явно вымышленными данными: примером московского адреса и замаскированным номером.
 
           ### Витрина — главная страница
           ![Главная страница BURGBERI](docs/screenshots/01-storefront-home.png)
 
           ### Витрина — меню
           ![Меню BURGBERI](docs/screenshots/02-storefront-menu.png)
+
+          ### Оплата, доставка и демо-контакты
+          ![Информация о доставке BURGBERI](docs/screenshots/07-delivery-info.png)
 
           ### Карточка товара
           ![Карточка товара BURGBERI](docs/screenshots/03-product-details.png)
@@ -165,12 +171,16 @@ jobs:
               (ru, ru_section, "## Известные ограничения"),
           ]:
               content = file.read_text()
-              if "## Screenshots" not in content and "## Скриншоты" not in content:
-                  if marker in content:
-                      content = content.replace(marker, section + "\n\n" + marker, 1)
-                  else:
-                      content += "\n\n" + section + "\n"
-                  file.write_text(content)
+              heading = "## Screenshots" if file == en else "## Скриншоты"
+              start = content.find(heading)
+              end = content.find(marker, start) if start >= 0 else -1
+              if start >= 0 and end >= 0:
+                  content = content[:start] + section + "\n\n" + content[end:]
+              elif start < 0 and marker in content:
+                  content = content.replace(marker, section + "\n\n" + marker, 1)
+              elif start < 0:
+                  content += "\n\n" + section + "\n"
+              file.write_text(content)
           PY
 
           git config user.name "github-actions[bot]"

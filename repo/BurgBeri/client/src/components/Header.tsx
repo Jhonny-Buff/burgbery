@@ -1,4 +1,4 @@
-import { ShoppingCart, Menu } from 'lucide-react';
+import { ShoppingCart, Phone, MapPin, Menu } from 'lucide-react';
 import { ImageWithFallback } from './ImageWithFallback';
 import { useState } from 'react';
 
@@ -19,7 +19,7 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate, logoUr
   return (
     <header className="sticky top-0 z-50 bg-black/95 backdrop-blur-sm border-b border-zinc-800">
       <div className="max-w-7xl mx-auto px-4 py-4">
-        <div className="flex items-center gap-4 lg:gap-8">
+        <div className="flex items-center gap-4 lg:gap-6">
           <div className="flex-shrink-0 cursor-pointer" onClick={() => onNavigate('Главная')}>
             <ImageWithFallback
               src={logoUrl || defaultLogo}
@@ -28,8 +28,8 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate, logoUr
               data-testid="img-logo"
             />
           </div>
-          
-          <nav className="hidden lg:flex gap-6">
+
+          <nav className="hidden lg:flex gap-4 xl:gap-6">
             {navItems.map((item) => (
               <button
                 key={item}
@@ -45,16 +45,29 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate, logoUr
               </button>
             ))}
           </nav>
-          
+
+          <div className="hidden md:flex flex-col gap-1 text-sm ml-auto mr-2 lg:mr-4 xl:mr-6 flex-shrink-0">
+            <div className="flex items-center gap-2 text-orange-500">
+              <Phone className="w-4 h-4 flex-shrink-0" />
+              <span className="whitespace-nowrap" data-testid="text-demo-phone">+7 (900) XXX-XX-XX</span>
+            </div>
+            <div className="flex items-center gap-2 text-zinc-400">
+              <MapPin className="w-4 h-4 flex-shrink-0" />
+              <span className="whitespace-nowrap text-xs lg:text-sm" data-testid="text-demo-address">
+                г. Москва, ул. Примерная, д. 123
+              </span>
+            </div>
+          </div>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden text-white p-2"
+            className="lg:hidden text-white p-2 flex-shrink-0"
             data-testid="button-mobile-menu"
+            aria-label="Открыть меню"
           >
             <Menu className="w-6 h-6" />
           </button>
-          
+
           <button
             onClick={onCartClick}
             data-testid="button-cart"
@@ -88,6 +101,11 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate, logoUr
                 {item}
               </button>
             ))}
+            <div className="md:hidden rounded-lg bg-zinc-900 border border-zinc-800 p-3 mt-2">
+              <p className="text-orange-500 text-sm">+7 (900) XXX-XX-XX</p>
+              <p className="text-zinc-400 text-xs mt-1">г. Москва, ул. Примерная, д. 123</p>
+              <p className="text-zinc-600 text-[10px] mt-1">Демонстрационные контакты</p>
+            </div>
           </nav>
         )}
       </div>

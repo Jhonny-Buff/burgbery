@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react';
+import { Send, Phone, MapPin } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 export function Footer() {
@@ -17,16 +17,26 @@ export function Footer() {
             </div>
             <h3 className="text-white mb-2">Бургбери</h3>
             <p className="text-zinc-400 text-sm">
-              Онлайн-заказ еды и удобная доставка
+              Демонстрационный проект сервиса доставки еды
             </p>
           </div>
 
-          {/* Контактные данные добавляются владельцем перед публичным развёртыванием. */}
+          {/* Демонстрационные контактные данные — не реальные реквизиты. */}
           <div>
-            <h4 className="text-white mb-4">Информация</h4>
-            <p className="text-zinc-400 text-sm">
-              Контактные данные настраиваются владельцем проекта перед публикацией.
-            </p>
+            <h4 className="text-white mb-4">Наши контакты</h4>
+            <div className="space-y-3">
+              <div className="flex items-start gap-2 text-zinc-400 text-sm">
+                <MapPin className="w-4 h-4 mt-1 flex-shrink-0 text-orange-500" />
+                <span>г. Москва, ул. Примерная, д. 123</span>
+              </div>
+              <div className="flex items-center gap-2 text-zinc-400 text-sm">
+                <Phone className="w-4 h-4 flex-shrink-0 text-orange-500" />
+                <span>+7 (900) XXX-XX-XX</span>
+              </div>
+              <p className="text-zinc-600 text-xs pl-6">
+                Указаны демонстрационные данные, не реальные контакты.
+              </p>
+            </div>
           </div>
 
           {/* О компании и сотрудничество */}

@@ -1,4 +1,4 @@
-import { Send } from 'lucide-react';
+import { Send, Phone, MapPin } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { apiRequest } from '@/lib/queryClient';
 import { ImageWithFallback } from './ImageWithFallback';
@@ -47,32 +47,34 @@ export function Footer({ logoUrl }: FooterProps) {
             </div>
             <h3 className="text-white mb-2 text-lg" data-testid="text-footer-brand">Бургбери</h3>
             <p className="text-zinc-400 text-sm">
-              Онлайн-заказ еды и удобная доставка
+              Демонстрационный проект сервиса доставки еды
             </p>
           </div>
 
           <div>
-            <h4 className="text-white mb-4">Информация</h4>
-            <p className="text-zinc-400 text-sm">
-              Контактные данные настраиваются владельцем проекта перед публикацией.
-            </p>
+            <h4 className="text-white mb-4">Наши контакты</h4>
+            <div className="space-y-3">
+              <div className="flex items-start gap-2 text-zinc-400 text-sm">
+                <MapPin className="w-4 h-4 mt-1 flex-shrink-0 text-orange-500" />
+                <span>г. Москва, ул. Примерная, д. 123</span>
+              </div>
+              <div className="flex items-center gap-2 text-zinc-400 text-sm">
+                <Phone className="w-4 h-4 flex-shrink-0 text-orange-500" />
+                <span>+7 (900) XXX-XX-XX</span>
+              </div>
+              <p className="text-zinc-600 text-xs pl-6">
+                Указаны демонстрационные данные, не реальные контакты.
+              </p>
+            </div>
           </div>
 
           <div>
             <h4 className="text-white mb-4">О компании</h4>
             <ul className="space-y-2 text-zinc-400 text-sm">
-              <li>
-                <a href="#" className="hover:text-orange-500 transition-colors">О нас</a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-orange-500 transition-colors">Сотрудничество</a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-orange-500 transition-colors">Политика конфиденциальности</a>
-              </li>
-              <li>
-                <a href="#" className="hover:text-orange-500 transition-colors">Условия использования</a>
-              </li>
+              <li><a href="#" className="hover:text-orange-500 transition-colors">О нас</a></li>
+              <li><a href="#" className="hover:text-orange-500 transition-colors">Сотрудничество</a></li>
+              <li><a href="#" className="hover:text-orange-500 transition-colors">Политика конфиденциальности</a></li>
+              <li><a href="#" className="hover:text-orange-500 transition-colors">Условия использования</a></li>
             </ul>
           </div>
 
@@ -80,17 +82,10 @@ export function Footer({ logoUrl }: FooterProps) {
             <h4 className="text-white mb-4">Работа с нами</h4>
             <div className="space-y-3 mb-6">
               {vacanciesToShow.map((vacancy) => (
-                <div
-                  key={vacancy.id}
-                  className="bg-zinc-900 rounded-lg p-3 border border-zinc-800"
-                >
+                <div key={vacancy.id} className="bg-zinc-900 rounded-lg p-3 border border-zinc-800">
                   <p className="text-white text-sm mb-1">{vacancy.title}</p>
-                  {vacancy.salary ? (
-                    <p className="text-zinc-500 text-xs">{vacancy.salary}</p>
-                  ) : null}
-                  {vacancy.description ? (
-                    <p className="text-zinc-500 text-xs mt-1">{vacancy.description}</p>
-                  ) : null}
+                  {vacancy.salary ? <p className="text-zinc-500 text-xs">{vacancy.salary}</p> : null}
+                  {vacancy.description ? <p className="text-zinc-500 text-xs mt-1">{vacancy.description}</p> : null}
                 </div>
               ))}
             </div>
@@ -98,22 +93,12 @@ export function Footer({ logoUrl }: FooterProps) {
             <div>
               <h4 className="text-white text-sm mb-3">Мы в соцсетях</h4>
               <div className="flex gap-3">
-                <a
-                  href="#"
-                  className="bg-zinc-900 hover:bg-orange-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors border border-zinc-800"
-                  aria-label="ВКонтакте"
-                  data-testid="link-vk"
-                >
+                <a href="#" className="bg-zinc-900 hover:bg-orange-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors border border-zinc-800" aria-label="ВКонтакте" data-testid="link-vk">
                   <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.15 14.83h-1.4c-.46 0-.6-.37-1.42-1.19-.72-.69-1.04-.78-1.22-.78-.25 0-.32.07-.32.41v1.08c0 .29-.09.46-.86.46-1.31 0-2.76-.79-3.78-2.25-1.53-2.12-1.95-3.71-1.95-4.04 0-.18.07-.35.41-.35h1.4c.31 0 .42.14.54.47.61 1.72 1.63 3.23 2.05 3.23.16 0 .23-.07.23-.48v-1.87c-.05-.83-.49-1.01-.49-1.34 0-.15.12-.3.32-.3h2.21c.26 0 .35.14.35.44v2.53c0 .26.12.35.19.35.16 0 .29-.09.58-.38 1.08-1.22 1.85-3.1 1.85-3.1.1-.21.24-.35.56-.35h1.4c.34 0 .41.17.34.44-.26.83-1.97 3.32-1.97 3.32-.13.21-.18.30 0 .53.13.18.55.53.83.86.51.58.91 1.07 1.01 1.41.11.34-.06.51-.39.51z"/>
+                    <path d="M15.07 2H8.93C3.33 2 2 3.33 2 8.93v6.14C2 20.67 3.33 22 8.93 22h6.14c5.6 0 6.93-1.33 6.93-6.93V8.93C22 3.33 20.67 2 15.07 2zm3.15 14.83h-1.4c-.46 0-.6-.37-1.42-1.19-.72-.69-1.04-.78-1.22-.78-.25 0-.32.07-.32.41v1.08c0 .29-.09.46-.86.46-1.31 0-2.76-.79-3.78-2.25-1.53-2.12-1.95-3.71-1.95-4.04 0-.18.07-.35.41-.35h1.4c.31 0 .42.14.54.47.61 1.72 1.63 3.23 2.05 3.23.16 0 .23-.09.23-.48v-1.87c-.05-.83-.49-1.01-.49-1.34 0-.15.12-.3.32-.3h2.21c.26 0 .35.14.35.44v2.53c0 .26.12.35.19.35.16 0 .29-.09.58-.38 1.08-1.22 1.85-3.1 1.85-3.1.1-.21.24-.35.56-.35h1.4c.34 0 .41.17.34.44-.26.83-1.97 3.32-1.97 3.32-.13.21-.18.3 0 .53.13.18.55.53.83.86.51.58.91 1.07 1.01 1.41.11.34-.06.51-.39.51z"/>
                   </svg>
                 </a>
-                <a
-                  href="#"
-                  className="bg-zinc-900 hover:bg-orange-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors border border-zinc-800"
-                  aria-label="Telegram"
-                  data-testid="link-telegram"
-                >
+                <a href="#" className="bg-zinc-900 hover:bg-orange-600 text-white w-10 h-10 rounded-full flex items-center justify-center transition-colors border border-zinc-800" aria-label="Telegram" data-testid="link-telegram">
                   <Send className="w-5 h-5" />
                 </a>
               </div>
