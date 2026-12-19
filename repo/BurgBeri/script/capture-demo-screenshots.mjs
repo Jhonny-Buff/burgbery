@@ -7,7 +7,7 @@ const outputDir = path.resolve("artifacts/demo-screenshots");
 
 async function assertNoPublicContactDetails(page) {
   const visibleText = await page.locator("body").innerText();
-  const digits = visibleText.replace(/\\D/g, "");
+  const digits = visibleText.replace(/\D/g, "");
   const contactHrefs = await page.locator('a[href^="tel:"], a[href^="mailto:"]').evaluateAll(
     (links) => links.map((link) => link.getAttribute("href") || ""),
   );
@@ -18,9 +18,9 @@ async function assertNoPublicContactDetails(page) {
   const leakedDetails =
     digits.includes("79181772033") ||
     digits.includes("79002877740") ||
-    /Плеханова|Ейск|15\\/4|burgberi@mail\\.ru/i.test(visibleText) ||
-    contactHrefs.some((href) => /79181772033|79002877740|burgberi@mail\\.ru/i.test(href)) ||
-    iframeSources.some((src) => /map-widget|38\\.288533|46\\.690635/i.test(src));
+    /Плеханова|Ейск|15\/4|burgberi@mail\.ru/i.test(visibleText) ||
+    contactHrefs.some((href) => /79181772033|79002877740|burgberi@mail\.ru/i.test(href)) ||
+    iframeSources.some((src) => /map-widget|38\.288533|46\.690635/i.test(src));
 
   if (leakedDetails) {
     throw new Error("Public contact details were detected in the rendered page.");
