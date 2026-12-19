@@ -1,5 +1,7 @@
 # BURGBERI
 
+[![Validate](https://github.com/Jhonny-Buff/burgbery/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/Jhonny-Buff/burgbery/actions/workflows/validate.yml)
+
 **Food ordering and restaurant management application.**
 
 BURGBERI is a web application for a food-delivery business. It combines a customer-facing menu and checkout flow with an administration interface for managing day-to-day restaurant operations.
