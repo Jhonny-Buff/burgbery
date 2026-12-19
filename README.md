@@ -1,6 +1,6 @@
 # BURGBERI
 
-**Open-source food ordering and restaurant management application.**
+**Food ordering and restaurant management application.**
 
 BURGBERI is a web application for a food-delivery business. It combines a customer-facing menu and checkout flow with an administration interface for managing day-to-day restaurant operations.
 
