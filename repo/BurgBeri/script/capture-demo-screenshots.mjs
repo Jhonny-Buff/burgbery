@@ -62,6 +62,22 @@ try {
   await page.getByText("Товары", { exact: true }).first().click();
   await page.getByTestId("text-admin-products-title").waitFor({ timeout: 20000 });
   await page.locator('[data-testid^="card-product-admin-"]').first().waitFor({ timeout: 20000 });
+  await page.waitForFunction(
+    () => Array.from(document.querySelectorAll('[data-testid^="card-product-admin-"] img'))
+      .every((img) => img.complete),
+    { timeout: 30000 },
+  );
+  const imageHealth = await page.locator('[data-testid^="card-product-admin-"] img').evaluateAll(
+    (images) => images.map((img) => ({
+      alt: img.alt,
+      src: img.currentSrc || img.src,
+      loaded: img.complete && img.naturalWidth > 0,
+    })),
+  );
+  const brokenImages = imageHealth.filter((image) => !image.loaded);
+  if (brokenImages.length > 0) {
+    throw new Error(`Demo product images failed to load: ${JSON.stringify(brokenImages)}`);
+  }
   await page.screenshot({
     path: path.join(outputDir, "06-admin-products.png"),
     fullPage: true,
