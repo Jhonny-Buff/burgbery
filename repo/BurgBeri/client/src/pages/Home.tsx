@@ -208,7 +208,7 @@ export default function Home() {
       </main>
       
       <div className="max-w-7xl mx-auto px-4 py-6 md:py-8">
-        <h2 className="text-white text-3xl md:text-4xl mb-6 md:mb-8" data-testid="text-map-title">Как нас найти</h2>
+        <h2 className="text-white text-3xl md:text-4xl mb-6 md:mb-8" data-testid="text-map-title">Местоположение</h2>
         <Map />
       </div>
       
