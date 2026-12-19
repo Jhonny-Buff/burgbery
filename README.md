@@ -146,6 +146,46 @@ The application creates the initial administrator if the configured username doe
 
 Please report security issues privately where possible. See [SECURITY.md](SECURITY.md).
 
+## Screenshots
+
+These screenshots are captured from the running application in an isolated CI environment with a disposable PostgreSQL database and illustrative demo products. They are not screenshots of a live restaurant deployment.
+
+<details>
+<summary>Storefront — homepage</summary>
+
+![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
+</details>
+
+<details>
+<summary>Storefront — menu</summary>
+
+![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
+</details>
+
+<details>
+<summary>Storefront — product details</summary>
+
+![BURGBERI product details](docs/screenshots/03-product-details.png)
+</details>
+
+<details>
+<summary>Admin — login</summary>
+
+![BURGBERI admin login](docs/screenshots/04-admin-login.png)
+</details>
+
+<details>
+<summary>Admin — dashboard</summary>
+
+![BURGBERI admin dashboard](docs/screenshots/05-admin-dashboard.png)
+</details>
+
+<details>
+<summary>Admin — product management</summary>
+
+![BURGBERI admin product management](docs/screenshots/06-admin-products.png)
+</details>
+
 ## Known limitations
 
 This repository does not currently include a complete deployment guide, a Docker Compose setup, or an automated test suite. The documented `npm run check` command performs TypeScript checking; it is not a substitute for integration or end-to-end testing.
