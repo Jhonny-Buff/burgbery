@@ -9,7 +9,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 concurrency:
   group: demo-screenshots-${{ github.ref }}
@@ -96,3 +97,121 @@ jobs:
           path: repo/BurgBeri/artifacts/demo-screenshots/*.png
           if-no-files-found: error
           retention-days: 30
+
+      - name: Prepare screenshot gallery and open pull request
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          BRANCH="generated/demo-screenshots-${GITHUB_RUN_ID}"
+          mkdir -p docs/screenshots
+          cp repo/BurgBeri/artifacts/demo-screenshots/*.png docs/screenshots/
+
+          python - <<'PY'
+          from pathlib import Path
+
+          en = Path("README.md")
+          ru = Path("README.ru.md")
+
+          en_section = """## Screenshots
+
+          Captured from the running BURGBERI application in an isolated CI environment with a disposable PostgreSQL database and illustrative demo products. These are not screenshots of a live restaurant deployment.
+
+          <details>
+          <summary>Storefront — homepage</summary>
+
+          ![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
+          </details>
+
+          <details>
+          <summary>Storefront — menu</summary>
+
+          ![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
+          </details>
+
+          <details>
+          <summary>Storefront — product details</summary>
+
+          ![BURGBERI product details](docs/screenshots/03-product-details.png)
+          </details>
+
+          <details>
+          <summary>Admin — login</summary>
+
+          ![BURGBERI admin login](docs/screenshots/04-admin-login.png)
+          </details>
+
+          <details>
+          <summary>Admin — dashboard</summary>
+
+          ![BURGBERI admin dashboard](docs/screenshots/05-admin-dashboard.png)
+          </details>
+
+          <details>
+          <summary>Admin — product management</summary>
+
+          ![BURGBERI admin product management](docs/screenshots/06-admin-products.png)
+          </details>
+          """
+
+          ru_section = """## Скриншоты
+
+          Скриншоты сняты с реально запущенного приложения в изолированной среде CI с отдельной временной базой PostgreSQL и демонстрационными товарами. Это не снимки production-развёртывания ресторана.
+
+          <details>
+          <summary>Витрина — главная страница</summary>
+
+          ![Главная страница BURGBERI](docs/screenshots/01-storefront-home.png)
+          </details>
+
+          <details>
+          <summary>Витрина — меню</summary>
+
+          ![Меню BURGBERI](docs/screenshots/02-storefront-menu.png)
+          </details>
+
+          <details>
+          <summary>Витрина — карточка товара</summary>
+
+          ![Карточка товара BURGBERI](docs/screenshots/03-product-details.png)
+          </details>
+
+          <details>
+          <summary>Админ-панель — вход</summary>
+
+          ![Вход в админ-панель BURGBERI](docs/screenshots/04-admin-login.png)
+          </details>
+
+          <details>
+          <summary>Админ-панель — обзор</summary>
+
+          ![Обзор админ-панели BURGBERI](docs/screenshots/05-admin-dashboard.png)
+          </details>
+
+          <details>
+          <summary>Админ-панель — управление товарами</summary>
+
+          ![Управление товарами BURGBERI](docs/screenshots/06-admin-products.png)
+          </details>
+          """
+
+          for file, section, marker in [
+              (en, en_section, "## Known limitations"),
+              (ru, ru_section, "## Известные ограничения"),
+          ]:
+              content = file.read_text()
+              if "## Screenshots" not in content and "## Скриншоты" not in content:
+                  if marker in content:
+                      content = content.replace(marker, section + "\n\n" + marker, 1)
+                  else:
+                      content += "\n\n" + section + "\n"
+                  file.write_text(content)
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add docs/screenshots/*.png README.md README.ru.md
+          git commit -m "docs: add screenshots of running BURGBERI demo"
+          git push origin "$BRANCH"
+          gh pr create             --repo "$GITHUB_REPOSITORY"             --base main             --head "$BRANCH"             --title "Add screenshots of the running BURGBERI demo"             --body "Adds six real browser screenshots from the isolated demo app: storefront, menu, product details, admin login, admin dashboard, and admin product management. Images were captured against a disposable PostgreSQL database populated with clearly illustrative demo burgers. No production data or credentials were used."
