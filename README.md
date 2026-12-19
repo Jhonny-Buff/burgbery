@@ -148,13 +148,16 @@ Please report security issues privately where possible. See [SECURITY.md](SECURI
 
 ## Screenshots
 
-Captured from the running BURGBERI demo in an isolated CI environment with a disposable PostgreSQL database and sample products. Public phone numbers, street addresses, email contacts, and map coordinates are not included.
+Captured from the running BURGBERI demo in an isolated CI environment with a disposable PostgreSQL database and illustrative products. Contact fields use clearly fictional placeholders: a sample Moscow address and a masked phone number.
 
 ### Storefront — homepage
 ![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
 
 ### Storefront — menu
 ![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
+
+### Delivery information and sample contacts
+![BURGBERI delivery information](docs/screenshots/07-delivery-info.png)
 
 ### Product details
 ![BURGBERI product details](docs/screenshots/03-product-details.png)
