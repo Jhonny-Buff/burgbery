@@ -199,8 +199,9 @@ export async function registerRoutes(
         username: defaultAdminUser,
         password: defaultAdminPassword,
       });
+      // Never write the default administrator password to application logs.
       console.log(
-        `Создан админ по умолчанию: ${defaultAdminUser}/${defaultAdminPassword}`,
+        `Создан администратор по умолчанию: ${defaultAdminUser}`,
       );
     }
   } catch (err) {
