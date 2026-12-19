@@ -144,6 +144,29 @@ Express обслуживает API и собранный клиент через
 
 О проблемах безопасности по возможности сообщайте приватно. Подробности — в [SECURITY.md](SECURITY.md).
 
+## Скриншоты
+
+Скриншоты сняты с работающей демо-версии BURGBERI в изолированной среде CI с отдельной временной базой PostgreSQL и тестовыми товарами. Публичные номера телефонов, адреса, email и координаты местоположения не используются.
+
+### Витрина — главная страница
+![Главная страница BURGBERI](docs/screenshots/01-storefront-home.png)
+
+### Витрина — меню
+![Меню BURGBERI](docs/screenshots/02-storefront-menu.png)
+
+### Карточка товара
+![Карточка товара BURGBERI](docs/screenshots/03-product-details.png)
+
+### Админ-панель — вход
+![Вход в админ-панель BURGBERI](docs/screenshots/04-admin-login.png)
+
+### Админ-панель — обзор
+![Обзор админ-панели BURGBERI](docs/screenshots/05-admin-dashboard.png)
+
+### Админ-панель — управление товарами
+![Управление товарами BURGBERI](docs/screenshots/06-admin-products.png)
+
+
 ## Известные ограничения
 
 Сейчас репозиторий не содержит полной инструкции по production-развёртыванию, конфигурации Docker Compose и автоматического набора тестов. Команда `npm run check` проверяет TypeScript, но не заменяет интеграционные и end-to-end тесты.
