@@ -4,6 +4,29 @@ import path from "node:path";
 
 const baseUrl = process.env.BASE_URL || "http://127.0.0.1:5000";
 const outputDir = path.resolve("artifacts/demo-screenshots");
+
+async function assertNoPublicContactDetails(page) {
+  const visibleText = await page.locator("body").innerText();
+  const digits = visibleText.replace(/\\D/g, "");
+  const contactHrefs = await page.locator('a[href^="tel:"], a[href^="mailto:"]').evaluateAll(
+    (links) => links.map((link) => link.getAttribute("href") || ""),
+  );
+  const iframeSources = await page.locator("iframe").evaluateAll(
+    (frames) => frames.map((frame) => frame.getAttribute("src") || ""),
+  );
+
+  const leakedDetails =
+    digits.includes("79181772033") ||
+    digits.includes("79002877740") ||
+    /Плеханова|Ейск|15\\/4|burgberi@mail\\.ru/i.test(visibleText) ||
+    contactHrefs.some((href) => /79181772033|79002877740|burgberi@mail\\.ru/i.test(href)) ||
+    iframeSources.some((src) => /map-widget|38\\.288533|46\\.690635/i.test(src));
+
+  if (leakedDetails) {
+    throw new Error("Public contact details were detected in the rendered page.");
+  }
+}
+
 const username = process.env.DEFAULT_ADMIN_USER || "demo-admin";
 const password = process.env.DEFAULT_ADMIN_PASSWORD;
 
@@ -25,6 +48,7 @@ page.on("pageerror", (error) => {
 
 try {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 60000 });
+  await assertNoPublicContactDetails(page);
   await page.locator('[data-testid^="card-product-"]').first().waitFor({ timeout: 30000 });
   await page.screenshot({
     path: path.join(outputDir, "01-storefront-home.png"),
@@ -32,6 +56,7 @@ try {
   });
 
   await page.getByTestId("link-nav-Меню").click();
+  await assertNoPublicContactDetails(page);
   await page.locator('[data-testid^="card-product-"]').first().waitFor({ timeout: 20000 });
   await page.screenshot({
     path: path.join(outputDir, "02-storefront-menu.png"),
@@ -45,6 +70,7 @@ try {
   });
 
   await page.goto(`${baseUrl}/admin/login`, { waitUntil: "networkidle" });
+  await assertNoPublicContactDetails(page);
   await page.screenshot({
     path: path.join(outputDir, "04-admin-login.png"),
     fullPage: true,
@@ -53,6 +79,7 @@ try {
   await page.getByTestId("input-admin-username").fill(username);
   await page.getByTestId("input-admin-password").fill(password);
   await page.getByTestId("button-admin-login").click();
+  await assertNoPublicContactDetails(page);
   await page.getByTestId("text-admin-overview-title").waitFor({ timeout: 30000 });
   await page.screenshot({
     path: path.join(outputDir, "05-admin-dashboard.png"),
@@ -60,6 +87,7 @@ try {
   });
 
   await page.getByText("Товары", { exact: true }).first().click();
+  await assertNoPublicContactDetails(page);
   await page.getByTestId("text-admin-products-title").waitFor({ timeout: 20000 });
   await page.locator('[data-testid^="card-product-admin-"]').first().waitFor({ timeout: 20000 });
   await page.waitForFunction(
