@@ -318,7 +318,7 @@ export function AdminProducts() {
               <div>
                 <Label className="text-zinc-300">Вес</Label>
                 <Input
-                  value={formData.weight}
+                  value={formData.weight ?? ''}
                   onChange={(e) => setFormData({ ...formData, weight: e.target.value })}
                   placeholder="350г"
                   className="bg-zinc-800 border-zinc-700 text-white mt-1"
@@ -330,7 +330,7 @@ export function AdminProducts() {
             <div>
               <Label className="text-zinc-300">URL изображения</Label>
               <Input
-                value={formData.image}
+                value={formData.image ?? ''}
                 onChange={(e) => setFormData({ ...formData, image: e.target.value })}
                 placeholder="https://..."
                 className="bg-zinc-800 border-zinc-700 text-white mt-1"
@@ -341,7 +341,7 @@ export function AdminProducts() {
             <div>
               <Label className="text-zinc-300">Краткое описание</Label>
               <Textarea
-                value={formData.description}
+                value={formData.description ?? ''}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
                 className="bg-zinc-800 border-zinc-700 text-white mt-1"
                 rows={2}
@@ -352,7 +352,7 @@ export function AdminProducts() {
             <div>
               <Label className="text-zinc-300">Полное описание</Label>
               <Textarea
-                value={formData.fullDescription}
+                value={formData.fullDescription ?? ''}
                 onChange={(e) => setFormData({ ...formData, fullDescription: e.target.value })}
                 className="bg-zinc-800 border-zinc-700 text-white mt-1"
                 rows={3}
@@ -363,7 +363,7 @@ export function AdminProducts() {
             <div>
               <Label className="text-zinc-300">Состав</Label>
               <Textarea
-                value={formData.ingredients}
+                value={formData.ingredients ?? ''}
                 onChange={(e) => setFormData({ ...formData, ingredients: e.target.value })}
                 className="bg-zinc-800 border-zinc-700 text-white mt-1"
                 rows={2}
@@ -374,7 +374,7 @@ export function AdminProducts() {
             <div className="flex items-center gap-6">
               <div className="flex items-center gap-2">
                 <Switch
-                  checked={formData.isActive}
+                  checked={formData.isActive ?? false}
                   onCheckedChange={(checked) => setFormData({ ...formData, isActive: checked })}
                   data-testid="switch-product-active"
                 />
@@ -382,7 +382,7 @@ export function AdminProducts() {
               </div>
               <div className="flex items-center gap-2">
                 <Switch
-                  checked={formData.isNew}
+                  checked={formData.isNew ?? false}
                   onCheckedChange={(checked) => setFormData({ ...formData, isNew: checked })}
                   data-testid="switch-product-new"
                 />
