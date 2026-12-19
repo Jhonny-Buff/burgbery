@@ -148,41 +148,21 @@ Express обслуживает API и собранный клиент через
 
 Скриншоты сняты с реально запущенного приложения в изолированной среде CI с отдельной временной базой PostgreSQL и демонстрационными товарами. Это не снимки production-развёртывания ресторана.
 
-<details>
-<summary>Витрина — главная страница</summary>
+### Витрина
 
-![Главная страница BURGBERI](docs/screenshots/01-storefront-home.png)
-</details>
+| Главная страница | Меню |
+|---|---|
+| ![Главная страница BURGBERI](docs/screenshots/01-storefront-home.png) | ![Меню BURGBERI](docs/screenshots/02-storefront-menu.png) |
 
-<details>
-<summary>Витрина — меню</summary>
+### Карточка товара и админ-панель
 
-![Меню BURGBERI](docs/screenshots/02-storefront-menu.png)
-</details>
+| Карточка товара | Вход администратора |
+|---|---|
+| ![Карточка товара BURGBERI](docs/screenshots/03-product-details.png) | ![Вход в админ-панель BURGBERI](docs/screenshots/04-admin-login.png) |
 
-<details>
-<summary>Витрина — карточка товара</summary>
-
-![Карточка товара BURGBERI](docs/screenshots/03-product-details.png)
-</details>
-
-<details>
-<summary>Админ-панель — вход</summary>
-
-![Вход в админ-панель BURGBERI](docs/screenshots/04-admin-login.png)
-</details>
-
-<details>
-<summary>Админ-панель — обзор</summary>
-
-![Обзор админ-панели BURGBERI](docs/screenshots/05-admin-dashboard.png)
-</details>
-
-<details>
-<summary>Админ-панель — управление товарами</summary>
-
-![Управление товарами BURGBERI](docs/screenshots/06-admin-products.png)
-</details>
+| Обзор админ-панели | Управление товарами |
+|---|---|
+| ![Обзор админ-панели BURGBERI](docs/screenshots/05-admin-dashboard.png) | ![Управление товарами BURGBERI](docs/screenshots/06-admin-products.png) |
 
 
 ## Известные ограничения
