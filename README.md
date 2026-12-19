@@ -52,7 +52,7 @@ repo/BurgBeri/
 └── vite.config.ts
 ```
 
-The root-level `BurgBeri.zip` is a historical archive, not the recommended development entry point. Work from the source directory instead.
+The previous bundled ZIP archive was removed because it contained an outdated copy of the project. Use the maintained source in `repo/BurgBeri/`.
 
 ## Requirements
 
