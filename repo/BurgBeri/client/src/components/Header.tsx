@@ -1,4 +1,4 @@
-import { ShoppingCart, Phone, MapPin, Menu } from 'lucide-react';
+import { ShoppingCart, Menu } from 'lucide-react';
 import { ImageWithFallback } from './ImageWithFallback';
 import { useState } from 'react';
 
@@ -46,16 +46,6 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate, logoUr
             ))}
           </nav>
           
-          <div className="hidden md:flex flex-col gap-1 text-sm ml-auto mr-4 lg:mr-8">
-            <a href="tel:+79181772033" className="flex items-center gap-2 text-orange-500 hover:text-orange-400 transition-colors">
-              <Phone className="w-4 h-4 flex-shrink-0" />
-              <span className="whitespace-nowrap">+7 918 177 20 33</span>
-            </a>
-            <div className="flex items-center gap-2 text-zinc-400">
-              <MapPin className="w-4 h-4 flex-shrink-0" />
-              <span className="whitespace-nowrap text-xs lg:text-sm">г. Ейск, ул. Плеханова, д. 15/4</span>
-            </div>
-          </div>
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
@@ -98,10 +88,6 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate, logoUr
                 {item}
               </button>
             ))}
-            <div className="flex items-center gap-2 text-orange-500 py-2 px-2 md:hidden">
-              <Phone className="w-4 h-4" />
-              <a href="tel:+79181772033">+7 918 177 20 33</a>
-            </div>
           </nav>
         )}
       </div>
