@@ -1,4 +1,4 @@
-import { Phone, Mail, MapPin, Send } from 'lucide-react';
+import { Send } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 export function Footer() {
@@ -17,32 +17,16 @@ export function Footer() {
             </div>
             <h3 className="text-white mb-2">Бургбери</h3>
             <p className="text-zinc-400 text-sm">
-              Вкусная еда с доставкой по городу Ейск
+              Онлайн-заказ еды и удобная доставка
             </p>
           </div>
 
-          {/* Контакты */}
+          {/* Контактные данные добавляются владельцем перед публичным развёртыванием. */}
           <div>
-            <h4 className="text-white mb-4">Наши контакты</h4>
-            <div className="space-y-3">
-              <div className="flex items-start gap-2 text-zinc-400 text-sm">
-                <MapPin className="w-4 h-4 mt-1 flex-shrink-0 text-orange-500" />
-                <span>г. Ейск, ул. Плеханова, д. 15/4</span>
-              </div>
-              <div className="flex items-center gap-2 text-zinc-400 text-sm">
-                <Phone className="w-4 h-4 flex-shrink-0 text-orange-500" />
-                <div className="flex flex-col">
-                  <span>+7 (900) 28-777-40</span>
-                  <span>+7 (918) 17-720-33</span>
-                </div>
-              </div>
-              <div className="flex items-center gap-2 text-zinc-400 text-sm">
-                <Mail className="w-4 h-4 flex-shrink-0 text-orange-500" />
-                <a href="mailto:burgberi@mail.ru" className="hover:text-orange-500 transition-colors">
-                  burgberi@mail.ru
-                </a>
-              </div>
-            </div>
+            <h4 className="text-white mb-4">Информация</h4>
+            <p className="text-zinc-400 text-sm">
+              Контактные данные настраиваются владельцем проекта перед публикацией.
+            </p>
           </div>
 
           {/* О компании и сотрудничество */}
