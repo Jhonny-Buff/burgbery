@@ -20,7 +20,7 @@ const demoProducts = [
     price: 349,
     weight: "280 г",
     image:
-      "https://images.unsplash.com/photo-1550949875-181c4577566b?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: false,
   },
@@ -33,7 +33,7 @@ const demoProducts = [
     price: 399,
     weight: "300 г",
     image:
-      "https://images.unsplash.com/photo-1639020715363-c785c1760878?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: true,
   },
@@ -46,7 +46,7 @@ const demoProducts = [
     price: 499,
     weight: "380 г",
     image:
-      "https://images.unsplash.com/photo-1639020715113-996f7f8f2999?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1561758033-d89a9ad46330?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: true,
   },
@@ -59,7 +59,7 @@ const demoProducts = [
     price: 459,
     weight: "330 г",
     image:
-      "https://images.unsplash.com/photo-1639020715363-c785c1760878?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: false,
   },
@@ -72,7 +72,7 @@ const demoProducts = [
     price: 379,
     weight: "310 г",
     image:
-      "https://images.unsplash.com/photo-1778449690398-25637cfdb822?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1571091718767-18b5b1457add?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: false,
   },
@@ -85,7 +85,7 @@ const demoProducts = [
     price: 449,
     weight: "320 г",
     image:
-      "https://images.unsplash.com/photo-1550949875-181c4577566b?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: false,
   },
