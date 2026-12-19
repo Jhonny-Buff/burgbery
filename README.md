@@ -151,4 +151,6 @@ Contributions, bug reports, and documentation improvements are welcome. Read [CO
 
 ## License
 
-The package manifest currently declares `MIT`, but this repository does not yet contain a root-level license text. A license declaration in package metadata is not a substitute for a complete license file. The repository's licensing status should be confirmed by the maintainer before others rely on a specific license.
+The project is published under the MIT License; see [LICENSE](LICENSE).
+
+The license covers the original project code and documentation contributed to this repository by the project maintainer. Third-party dependencies and any externally sourced materials remain subject to their own copyright notices and license terms. Review those terms before redistributing a bundled deployment or derivative package.
