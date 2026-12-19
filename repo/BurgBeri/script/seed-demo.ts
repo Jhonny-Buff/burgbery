@@ -109,7 +109,7 @@ function assertSafeDemoTarget() {
 
   let hostname: string;
   try {
-    hostname = new URL(connectionString).hostname.replace(/^\\[|\\]$/g, "");
+    hostname = new URL(connectionString).hostname.replace(/^\[|\]$/g, "");
   } catch {
     throw new Error("DATABASE_URL is not a valid PostgreSQL connection URL.");
   }
