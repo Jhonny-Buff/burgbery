@@ -116,84 +116,48 @@ jobs:
 
           en_section = """## Screenshots
 
-          Captured from the running BURGBERI application in an isolated CI environment with a disposable PostgreSQL database and illustrative demo products. These are not screenshots of a live restaurant deployment.
+          Captured from the running BURGBERI demo in an isolated CI environment with a disposable PostgreSQL database and sample products. Public phone numbers, street addresses, email contacts, and map coordinates are not included.
 
-          <details>
-          <summary>Storefront — homepage</summary>
-
+          ### Storefront — homepage
           ![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
-          </details>
 
-          <details>
-          <summary>Storefront — menu</summary>
-
+          ### Storefront — menu
           ![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
-          </details>
 
-          <details>
-          <summary>Storefront — product details</summary>
-
+          ### Product details
           ![BURGBERI product details](docs/screenshots/03-product-details.png)
-          </details>
 
-          <details>
-          <summary>Admin — login</summary>
-
+          ### Admin — login
           ![BURGBERI admin login](docs/screenshots/04-admin-login.png)
-          </details>
 
-          <details>
-          <summary>Admin — dashboard</summary>
-
+          ### Admin — dashboard
           ![BURGBERI admin dashboard](docs/screenshots/05-admin-dashboard.png)
-          </details>
 
-          <details>
-          <summary>Admin — product management</summary>
-
+          ### Admin — product management
           ![BURGBERI admin product management](docs/screenshots/06-admin-products.png)
-          </details>
           """
 
           ru_section = """## Скриншоты
 
-          Скриншоты сняты с реально запущенного приложения в изолированной среде CI с отдельной временной базой PostgreSQL и демонстрационными товарами. Это не снимки production-развёртывания ресторана.
+          Скриншоты сняты с работающей демо-версии BURGBERI в изолированной среде CI с отдельной временной базой PostgreSQL и тестовыми товарами. Публичные номера телефонов, адреса, email и координаты местоположения не используются.
 
-          <details>
-          <summary>Витрина — главная страница</summary>
-
+          ### Витрина — главная страница
           ![Главная страница BURGBERI](docs/screenshots/01-storefront-home.png)
-          </details>
 
-          <details>
-          <summary>Витрина — меню</summary>
-
+          ### Витрина — меню
           ![Меню BURGBERI](docs/screenshots/02-storefront-menu.png)
-          </details>
 
-          <details>
-          <summary>Витрина — карточка товара</summary>
-
+          ### Карточка товара
           ![Карточка товара BURGBERI](docs/screenshots/03-product-details.png)
-          </details>
 
-          <details>
-          <summary>Админ-панель — вход</summary>
-
+          ### Админ-панель — вход
           ![Вход в админ-панель BURGBERI](docs/screenshots/04-admin-login.png)
-          </details>
 
-          <details>
-          <summary>Админ-панель — обзор</summary>
-
+          ### Админ-панель — обзор
           ![Обзор админ-панели BURGBERI](docs/screenshots/05-admin-dashboard.png)
-          </details>
 
-          <details>
-          <summary>Админ-панель — управление товарами</summary>
-
+          ### Админ-панель — управление товарами
           ![Управление товарами BURGBERI](docs/screenshots/06-admin-products.png)
-          </details>
           """
 
           for file, section, marker in [
