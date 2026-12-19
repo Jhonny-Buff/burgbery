@@ -4,13 +4,16 @@ on:
   push:
     branches: [main]
     paths:
-      - "repo/BurgBeri/**"
-      - ".github/workflows/demo-screenshots.yml"
+      - "repo/BurgBeri/client/**"
+      - "repo/BurgBeri/server/**"
+      - "repo/BurgBeri/shared/**"
+      - "repo/BurgBeri/script/**"
+      - "repo/BurgBeri/package.json"
+      - "repo/BurgBeri/package-lock.json"
   workflow_dispatch:
 
 permissions:
   contents: write
-  pull-requests: write
 
 concurrency:
   group: demo-screenshots-${{ github.ref }}
@@ -98,10 +101,8 @@ jobs:
           if-no-files-found: error
           retention-days: 30
 
-      - name: Prepare screenshot gallery and open pull request
+      - name: Prepare screenshot gallery branch
         working-directory: .
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           BRANCH="generated/demo-screenshots-${GITHUB_RUN_ID}"
           mkdir -p docs/screenshots
@@ -212,6 +213,11 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
           git add docs/screenshots/*.png README.md README.ru.md
+          if git diff --cached --quiet; then
+            echo "Screenshot gallery is already up to date."
+            exit 0
+          fi
           git commit -m "docs: add screenshots of running BURGBERI demo"
           git push origin "$BRANCH"
-          gh pr create             --repo "$GITHUB_REPOSITORY"             --base main             --head "$BRANCH"             --title "Add screenshots of the running BURGBERI demo"             --body "Adds six real browser screenshots from the isolated demo app: storefront, menu, product details, admin login, admin dashboard, and admin product management. Images were captured against a disposable PostgreSQL database populated with clearly illustrative demo burgers. No production data or credentials were used."
+          echo "Screenshot branch pushed: https://github.com/$GITHUB_REPOSITORY/tree/$BRANCH"
+          echo "Open a reviewed PR: https://github.com/$GITHUB_REPOSITORY/pull/new/$BRANCH"
