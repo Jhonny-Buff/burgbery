@@ -33,7 +33,7 @@ const demoProducts = [
     price: 399,
     weight: "300 г",
     image:
-      "https://images.unsplash.com/photo-1553979459-d2229ba7433a?auto=format&fit=crop&w=1200&q=85",
+      "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=1200&q=85",
     isActive: true,
     isNew: true,
   },
