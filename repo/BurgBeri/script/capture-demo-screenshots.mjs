@@ -61,7 +61,7 @@ try {
 
   await page.getByText("Товары", { exact: true }).first().click();
   await page.getByTestId("text-admin-products-title").waitFor({ timeout: 20000 });
-  await page.locator('[data-testid^="card-product-"]').first().waitFor({ timeout: 20000 });
+  await page.locator('[data-testid^="card-product-admin-"]').first().waitFor({ timeout: 20000 });
   await page.screenshot({
     path: path.join(outputDir, "06-admin-products.png"),
     fullPage: true,
