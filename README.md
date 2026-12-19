@@ -146,6 +146,29 @@ The application creates the initial administrator if the configured username doe
 
 Please report security issues privately where possible. See [SECURITY.md](SECURITY.md).
 
+## Screenshots
+
+Captured from the running BURGBERI demo in an isolated CI environment with a disposable PostgreSQL database and sample products. Public phone numbers, street addresses, email contacts, and map coordinates are not included.
+
+### Storefront — homepage
+![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
+
+### Storefront — menu
+![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
+
+### Product details
+![BURGBERI product details](docs/screenshots/03-product-details.png)
+
+### Admin — login
+![BURGBERI admin login](docs/screenshots/04-admin-login.png)
+
+### Admin — dashboard
+![BURGBERI admin dashboard](docs/screenshots/05-admin-dashboard.png)
+
+### Admin — product management
+![BURGBERI admin product management](docs/screenshots/06-admin-products.png)
+
+
 ## Known limitations
 
 This repository does not currently include a complete deployment guide, a Docker Compose setup, or an automated test suite. The documented `npm run check` command performs TypeScript checking; it is not a substitute for integration or end-to-end testing.
