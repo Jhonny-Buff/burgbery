@@ -1,4 +1,4 @@
-import { ShoppingCart, Phone, MapPin } from 'lucide-react';
+import { ShoppingCart } from 'lucide-react';
 import { ImageWithFallback } from './figma/ImageWithFallback';
 
 interface HeaderProps {
@@ -39,16 +39,6 @@ export function Header({ cartCount, onCartClick, currentPage, onNavigate }: Head
             ))}
           </nav>
           
-          <div className="flex flex-col gap-1 text-sm ml-auto mr-8">
-            <div className="flex items-center gap-2 text-orange-500">
-              <Phone className="w-4 h-4 flex-shrink-0" />
-              <span className="whitespace-nowrap">+7 918 177 20 33</span>
-            </div>
-            <div className="flex items-center gap-2 text-zinc-400">
-              <MapPin className="w-4 h-4 flex-shrink-0" />
-              <span className="whitespace-nowrap">г. Ейск, ул. Плеханово, д. 15/4</span>
-            </div>
-          </div>
           
           <button
             onClick={onCartClick}
