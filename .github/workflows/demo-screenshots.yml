@@ -1,0 +1,98 @@
+name: Demo screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "repo/BurgBeri/**"
+      - ".github/workflows/demo-screenshots.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: demo-screenshots-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  capture:
+    name: Run isolated demo and capture UI
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: demo-only-password
+          POSTGRES_DB: burgbery_demo
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d burgbery_demo"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 10
+
+    defaults:
+      run:
+        working-directory: repo/BurgBeri
+
+    env:
+      NODE_ENV: development
+      DATABASE_URL: postgresql://postgres:demo-only-password@127.0.0.1:5432/burgbery_demo
+      SESSION_SECRET: isolated-demo-session-secret-not-for-production
+      DEFAULT_ADMIN_USER: demo-admin
+      DEFAULT_ADMIN_PASSWORD: isolated-demo-password-not-for-production
+      DEMO_SEED_CONFIRM: "YES"
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v7
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: repo/BurgBeri/package-lock.json
+
+      - name: Install application dependencies
+        run: npm ci
+
+      - name: Install Playwright and Chromium
+        run: |
+          npm install --no-save --package-lock=false playwright
+          npx playwright install --with-deps chromium
+
+      - name: Create isolated demo database schema
+        run: npm run db:push
+
+      - name: Seed illustrative burger catalog
+        run: npm run db:seed:demo
+
+      - name: Start application
+        run: |
+          nohup npm run dev > /tmp/burgbery-demo-server.log 2>&1 &
+          for attempt in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:5000/ > /dev/null; then
+              echo "BURGBERI is responding."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/burgbery-demo-server.log
+          exit 1
+
+      - name: Capture storefront and admin screenshots
+        run: node script/capture-demo-screenshots.mjs
+
+      - name: Upload screenshots
+        uses: actions/upload-artifact@v7
+        with:
+          name: burgbery-demo-screenshots
+          path: repo/BurgBeri/artifacts/demo-screenshots/*.png
+          if-no-files-found: error
+          retention-days: 30
