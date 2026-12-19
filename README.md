@@ -150,41 +150,21 @@ Please report security issues privately where possible. See [SECURITY.md](SECURI
 
 Captured from the running BURGBERI application in an isolated CI environment with a disposable PostgreSQL database and illustrative demo products. These are not screenshots of a live restaurant deployment.
 
-<details>
-<summary>Storefront — homepage</summary>
+### Storefront
 
-![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png)
-</details>
+| Homepage | Menu |
+|---|---|
+| ![BURGBERI storefront homepage](docs/screenshots/01-storefront-home.png) | ![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png) |
 
-<details>
-<summary>Storefront — menu</summary>
+### Product details and administration
 
-![BURGBERI storefront menu](docs/screenshots/02-storefront-menu.png)
-</details>
+| Product details | Admin login |
+|---|---|
+| ![BURGBERI product details](docs/screenshots/03-product-details.png) | ![BURGBERI admin login](docs/screenshots/04-admin-login.png) |
 
-<details>
-<summary>Storefront — product details</summary>
-
-![BURGBERI product details](docs/screenshots/03-product-details.png)
-</details>
-
-<details>
-<summary>Admin — login</summary>
-
-![BURGBERI admin login](docs/screenshots/04-admin-login.png)
-</details>
-
-<details>
-<summary>Admin — dashboard</summary>
-
-![BURGBERI admin dashboard](docs/screenshots/05-admin-dashboard.png)
-</details>
-
-<details>
-<summary>Admin — product management</summary>
-
-![BURGBERI admin product management](docs/screenshots/06-admin-products.png)
-</details>
+| Admin dashboard | Product management |
+|---|---|
+| ![BURGBERI admin dashboard](docs/screenshots/05-admin-dashboard.png) | ![BURGBERI admin product management](docs/screenshots/06-admin-products.png) |
 
 
 ## Known limitations
