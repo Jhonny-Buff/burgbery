@@ -5,7 +5,7 @@ import path from "node:path";
 const baseUrl = process.env.BASE_URL || "http://127.0.0.1:5000";
 const outputDir = path.resolve("artifacts/demo-screenshots");
 
-async function assertNoPublicContactDetails(page) {
+async function assertDemoContactFields(page, requireDemoFields = false) {
   const visibleText = await page.locator("body").innerText();
   const contactHrefs = await page.locator('a[href^="tel:"], a[href^="mailto:"]').evaluateAll(
     (links) => links.map((link) => link.getAttribute("href") || ""),
@@ -14,14 +14,39 @@ async function assertNoPublicContactDetails(page) {
     (frames) => frames.map((frame) => frame.getAttribute("src") || ""),
   );
 
-  const containsPhoneNumber =
+  // The demo phone is intentionally masked with X characters, never a dialable number.
+  const containsUnmaskedPhone =
     /(?:\+?7|8)[\s().-]*\d{3}(?:[\s().-]*\d{2,3}){3,4}/.test(visibleText);
-  const containsStreetOrCity =
-    /(?:ул(?:ица)?\.?\s+[А-ЯЁ][а-яё-]+|проспект\s+[А-ЯЁ][а-яё-]+|г\.\s*[А-ЯЁ][а-яё-]+|город\s+[А-ЯЁ][а-яё-]+)/iu.test(visibleText);
+  const containsContactLink = contactHrefs.length > 0;
   const containsMapEmbed = iframeSources.some((src) => /map|geo|maps/i.test(src));
 
-  if (containsPhoneNumber || containsStreetOrCity || contactHrefs.length > 0 || containsMapEmbed) {
-    throw new Error("Public contact details or a location embed were detected in the rendered page.");
+  if (containsUnmaskedPhone || containsContactLink || containsMapEmbed) {
+    throw new Error("A real phone number, contact link, or geolocated map was detected.");
+  }
+
+  if (requireDemoFields) {
+    const hasDemoAddress = visibleText.includes("г. Москва, ул. Примерная, д. 123");
+    const hasDemoPhone = visibleText.includes("+7 (900) XXX-XX-XX");
+    if (!hasDemoAddress || !hasDemoPhone) {
+      throw new Error("The expected masked demo address and phone are missing from the storefront.");
+    }
+  }
+}
+
+async function assertCartIsRightAligned(page) {
+  const contentBox = await page.locator("header > div > div").boundingBox();
+  const cartBox = await page.getByTestId("button-cart").boundingBox();
+  const addressBox = await page.getByTestId("text-demo-address").boundingBox();
+
+  if (!contentBox || !cartBox || !addressBox) {
+    throw new Error("Could not measure header layout.");
+  }
+
+  const cartRight = cartBox.x + cartBox.width;
+  const contentRight = contentBox.x + contentBox.width;
+
+  if (cartRight < contentRight - 8 || cartBox.x <= addressBox.x) {
+    throw new Error("The cart button is not aligned at the far right of the header.");
   }
 }
 
@@ -46,21 +71,32 @@ page.on("pageerror", (error) => {
 
 try {
   await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 60000 });
-  await assertNoPublicContactDetails(page);
+  await assertDemoContactFields(page, true);
   await page.locator('[data-testid^="card-product-"]').first().waitFor({ timeout: 30000 });
+  await assertCartIsRightAligned(page);
   await page.screenshot({
     path: path.join(outputDir, "01-storefront-home.png"),
     fullPage: true,
   });
 
   await page.getByTestId("link-nav-Меню").click();
-  await assertNoPublicContactDetails(page);
+  await assertDemoContactFields(page, true);
   await page.locator('[data-testid^="card-product-"]').first().waitFor({ timeout: 20000 });
   await page.screenshot({
     path: path.join(outputDir, "02-storefront-menu.png"),
     fullPage: true,
   });
 
+  await page.getByTestId("link-nav-Оплата и доставка").click();
+  await assertDemoContactFields(page, true);
+  await page.getByTestId("text-delivery-demo-address").waitFor({ timeout: 10000 });
+  await page.screenshot({
+    path: path.join(outputDir, "07-delivery-info.png"),
+    fullPage: true,
+  });
+
+  await page.getByTestId("link-nav-Меню").click();
+  await page.locator('[data-testid^="card-product-"]').first().waitFor({ timeout: 20000 });
   await page.locator('[data-testid^="card-product-"]').first().click();
   await page.screenshot({
     path: path.join(outputDir, "03-product-details.png"),
@@ -68,7 +104,7 @@ try {
   });
 
   await page.goto(`${baseUrl}/admin/login`, { waitUntil: "networkidle" });
-  await assertNoPublicContactDetails(page);
+  await assertDemoContactFields(page);
   await page.screenshot({
     path: path.join(outputDir, "04-admin-login.png"),
     fullPage: true,
@@ -77,7 +113,7 @@ try {
   await page.getByTestId("input-admin-username").fill(username);
   await page.getByTestId("input-admin-password").fill(password);
   await page.getByTestId("button-admin-login").click();
-  await assertNoPublicContactDetails(page);
+  await assertDemoContactFields(page);
   await page.getByTestId("text-admin-overview-title").waitFor({ timeout: 30000 });
   await page.screenshot({
     path: path.join(outputDir, "05-admin-dashboard.png"),
@@ -85,7 +121,7 @@ try {
   });
 
   await page.getByText("Товары", { exact: true }).first().click();
-  await assertNoPublicContactDetails(page);
+  await assertDemoContactFields(page);
   await page.getByTestId("text-admin-products-title").waitFor({ timeout: 20000 });
   await page.locator('[data-testid^="card-product-admin-"]').first().waitFor({ timeout: 20000 });
   await page.waitForFunction(
